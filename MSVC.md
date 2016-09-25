@@ -23,7 +23,12 @@ Once you have MSVC 2015 and Qt set up, you have two options:
   * In a shell, cd to the project folder and type `qmake -r CEmu.pro; make`
 
 ## Build Quirks
+
+### Regex Issues
 In order to build the latest CEmu, you need to update your MSVC 2015 to the latest version. Otherwise, you will see crashes related to regex. See: [Google search](https://www.google.com/#q=msvc+2015+regex+crash), relevant bug report [#1](https://connect.microsoft.com/VisualStudio/feedback/details/2218322/crash-during-construction-of-std-regex-object-when-regex-contains-negated-character-class-involving-chars-0x7f) and [#2](https://connect.microsoft.com/VisualStudio/feedback/details/1852540).
+
+### Static Compilation
+With Qt v5.6 and Qt v5.7, there are some issues when compiling statically. If you are using QtQuick in your application, you may still need to distribute the QtQuick DLLs (with plugin DLLs) with your statically compiled application... which defeats the purpose of compiling it statically. See: [Qt issue](https://bugreports.qt.io/browse/QTBUG-28357) and [rough patches](https://github.com/alberthdev/alberthdev-misc/tree/master/QtQuickStaticPatches) to fix the issue.
 
 ## Development Quirks
 
