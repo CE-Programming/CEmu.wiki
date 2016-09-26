@@ -47,12 +47,21 @@ Here's a code snip below that we used to fix this issue (within `gui/qt/keypad/a
 ### `chdir` and `unistd.h`
 `chdir` does not exist in MSVC. Of course, MSVC does have the ability to change directories... and they even have the POSIX style function implemented as well! They just like to hide it - `_chdir` instead of `chdir`. This is sourced from `dirent.h` instead of `unistd.h`, which doesn't exist on MSVC either.
 
-See [this commit](../commit/708fd2d) for the workaround we used.
+See [this commit](../commit/708fd2d) for the workaround we used, and the snipplet below:
+
+```c
+#ifdef _MSC_VER
+    #include <direct.h>
+    #define chdir _chdir
+#else
+    #include <unistd.h>
+#endif
+```
 
 ### Packing and Alignment Support
 GCC/Clang implements the `__attribute__((packed))` and `__attribute__((aligned(#)))` option, but MSVC does not. That said, MSVC does support packing and alignment, but under different semantics.
 
-We worked around this issue by defining a special macro to perform packing and alignment for all compilers, and simply specifying the right options for MSVC. These macros can be found in [core/defines.h](../../tree/master/core/defines.h) and in a snipplet below:
+We worked around this issue by defining a special macro to perform packing and alignment for all compilers, and simply specifying the right options for MSVC. These macros can be found in [core/defines.h](../tree/master/core/defines.h) and in a snipplet below:
 
 ```c
 /* Cross-compiler packed wrapper */
