@@ -140,9 +140,9 @@ int main()
 	x.z = 100,
 	
 	/* You could use x = {1,2,100}... but with many fields, this can
-         * get confusing pretty fast, so we're sticking with the very
-         * verbose way!
-         */
+	 * get confusing pretty fast, so we're sticking with the very
+	 * verbose way!
+	 */
 	
 	return 0;
 }
