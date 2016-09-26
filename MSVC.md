@@ -123,7 +123,30 @@ After a lot of research, we stumbled upon [this Q+A question at MSDN][DI-QA-Solu
 
 Simply said - Microsoft only enabled this nifty C99 feature for those compiling C code. C++ users do not get the feature at all!
 
-Our solution? We (grumpily) replaced designated initializer code with their more verbose counterparts.
+Our solution? We (grumpily) replaced designated initializer code with their more verbose counterparts. E.g.,
+
+```c
+int main()
+{
+	struct data {
+		int x;
+		int y;
+		int z;
+	};
+
+	struct data x;
+	x.x = 1,
+	x.y = 2,
+	x.z = 100,
+	
+	/* You could use x = {1,2,100}... but with many fields, this can
+         * get confusing pretty fast, so we're sticking with the very
+         * verbose way!
+         */
+	
+	return 0;
+}
+```
 
 #### Other Gotchas
 Pre-VS2015, there was also a bug with initializing structs within structs, or unions within structs. See StackOverflow post [here][DI-VS2013-SO] and Microsoft bug report [here][DI-VS2013-MS]. According to the StackOverflow post, this bug was first present in VS2013 (when the feature was first implemented), and later fixed in VS2015 CTP 5. Since this was fixed in a preview release (CTP = Consumer Technology Preview), the official releases of VS2015 do not have this issue. Given that we are targeting MSVC 2015, this is not a bug that we need to worry about... or even take advantage of given the limitations above!
