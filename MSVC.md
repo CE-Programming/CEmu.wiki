@@ -32,6 +32,18 @@ With Qt v5.6 and Qt v5.7, there are some issues when compiling statically. If yo
 
 ## Development Quirks
 
+### `math.h` Constants
+Some math constants, like `M_1_PI` or `M_2_PI`, are available in POSIX `math.h` (Linux/Mac, GCC+Clang), but not on MSVC. However, MSVC does include these constants... but you have to explicitly enable them by defining `_USE_MATH_DEFINES`. It must be defined as early as possible in order for the constants to be defined. (Hint hint - this should happen before any Qt includes occur!)
+
+Here's a code snip below that we used to fix this issue (within `gui/qt/keypad/arrowkey.h`):
+
+```c
+/* Enable math constants on MSVC */
+#ifdef _MSC_VER
+#define _USE_MATH_DEFINES
+#endif
+```
+
 ### `chdir` and `unistd.h`
 `chdir` does not exist in MSVC. Of course, MSVC does have the ability to change directories... and they even have the POSIX style function implemented as well! They just like to hide it - `_chdir` instead of `chdir`. This is sourced from `dirent.h` instead of `unistd.h`, which doesn't exist on MSVC either.
 
@@ -40,7 +52,23 @@ See [this commit](../commit/708fd2d) for the workaround we used.
 ### Packing and Alignment Support
 GCC/Clang implements the `__attribute__((packed))` and `__attribute__((aligned(#)))` option, but MSVC does not. That said, MSVC does support packing and alignment, but under different semantics.
 
-We worked around this issue by defining a special macro to perform packing and alignment for all compilers, and simply specifying the right options for MSVC. These macros can be found in [core/defines.h](../tree/master/core/defines.h)
+We worked around this issue by defining a special macro to perform packing and alignment for all compilers, and simply specifying the right options for MSVC. These macros can be found in [core/defines.h](../../tree/master/core/defines.h) and in a snipplet below:
+
+```c
+/* Cross-compiler packed wrapper */
+#ifdef _MSC_VER
+#  define PACK(...) __pragma(pack(push, 1)) __VA_ARGS__ __pragma(pack(pop))
+#elif defined(__GNUC__)
+#  define PACK(...) __VA_ARGS__ __attribute__((packed))
+#endif
+
+/* Cross-compiler alignment */
+#if defined(_MSC_VER)
+#  define ALIGNED_(x) __declspec(align(x))
+#elif defined(__GNUC__)
+#  define ALIGNED_(x) __attribute__ ((aligned(x)))
+#endif
+```
 
 ### Designated Initializer Support
 
@@ -85,6 +113,8 @@ You glance at the presentation, and you glance at your code. You are 100% sure t
 After a lot of research, we stumbled upon [this Q+A question at MSDN][DI-QA-Solution] discussing designated initializers. While it didn't look too interesting at first (since it was using a different expression than we were), we found some discussion about something similar to our code example above. And then an interesting revelation - that **designated initializers only work in C mode**. That is, if you specify `/TC` as a command-line option to the compiler, it will compile. That said, enabling C mode will prevent any C++ code from compiling.
 
 Simply said - Microsoft only enabled this nifty C99 feature for those compiling C code. C++ users do not get the feature at all!
+
+Our solution? We (grumpily) replaced designated initializer code with their more verbose counterparts.
 
 #### Other Gotchas
 Pre-VS2015, there was also a bug with initializing structs within structs, or unions within structs. See StackOverflow post [here][DI-VS2013-SO] and Microsoft bug report [here][DI-VS2013-MS]. According to the StackOverflow post, this bug was first present in VS2013 (when the feature was first implemented), and later fixed in VS2015 CTP 5. Since this was fixed in a preview release (CTP = Consumer Technology Preview), the official releases of VS2015 do not have this issue. Given that we are targeting MSVC 2015, this is not a bug that we need to worry about... or even take advantage of given the limitations above!
