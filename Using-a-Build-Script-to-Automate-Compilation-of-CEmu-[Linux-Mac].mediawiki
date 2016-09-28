@@ -1,0 +1,43 @@
+==Introduction==
+This page will help you learn to automate the building of CEmu. I have already written a script, and this will just explain how to use it ''THIS GUIDE IS IN PROGRESS''
+----
+==The Script== 
+Below is the script, just paste this into a new file and save it in the directory you will be working in.
+ #This script will automatically download and build the newest version of CEmu. Put it in your cron directories to have it run at certain times.
+ #Change "cd ~/" to the path to where you want CEmu to build. 
+ #I move ~/CEmu/gui/qt/CEmu to ~/CEmu for ease of use. You can either comment that out or change it to wherever you want to move CEmu.
+ #To link CEmu to your PATH so you can run it with "CEmu" open ./bashrc with your favorite text editor and add "export PATH=$PATH:~/Path/to/CEmu"
+ 
+ #Git Clone/Pull
+ echo "$(tput setaf 6)Starting Git Clone/Pull.$(tput setaf 1)"
+ cd ~/
+ echo "$(tput setaf 6)Checking for Directory...$(tput setaf 1)"
+ if [ ! -d "CEmu" ]; then
+ echo "$(tput setaf 5)Found no CEmu Directory."
+ 	echo "$(tput setaf 6)Cloning...$(tput setaf 1)"
+     git clone https://github.com/CE-Programming/CEmu.git -q
+     if [ $? -eq 0 ]; then
+     	echo "$(tput setaf 6)Cloned CEmu." 
+ 	else
+     	echo "$(tput setaf 1)$(tput bold)Clone Failed! Check your Network Connection."
+     	exit
+ 	fi
+ else
+ 	echo "$(tput setaf 5)Found CEmu Directory." 
+ 	echo "$(tput setaf 6)Pulling...$(tput setaf 1)"
+ 	cd ~/CEmu
+     git pull -q 
+     if [ $? -eq 0 ]; then
+     	echo "$(tput setaf 6)Pulled CEmu."
+ 	else
+     	echo "$(tput setaf 1)$(tput bold)Pull Failed! Check your Network Connection."
+     	exit
+ 	fi
+     cd ~/
+ fi
+ 
+ #Make Process
+ echo "$(tput setaf 6)Making... $(tput bold)$(tput setaf 5)Please be patient, this may take a while.$(tput sgr0)$(tput setaf 1)" && mkdir -p ~/CEmu/build && cd ~/CEmu/build && qmake ~/CEmu/gui/qt/CEmu.pro && make > makeOutput.txt && echo "$(tput setaf 6)$(tput bold)CEmu successfully built! $(tput bold)$(tput setaf 5)Run with ./CEmu in ~/CEmu/build.$(tput sgr0)" && mv ~/CEmu/build/CEmu ~/CEmu
+ if [ ! $? -eq 0 ]; then
+ 	echo "$(tput bold)$(tput setaf 1)Make failed. Check the error above, or makeOutput.txt in ~/CEmu/build$(tput sgr0)"
+ fi	
