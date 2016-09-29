@@ -1,0 +1,68 @@
+==Introduction==
+This page will help you learn to automate the building of CEmu. I have already written a script, and this will just explain how to use it.''' THIS GUIDE ''IS'' IN PROGRESS, though it is almost finished.'''
+----
+==The Script== 
+Below is the script, just paste this into a new file and save it in the directory you will be working in. I named it build-cemu.
+ adsf
+ 
+ #Git Clone/Pull
+ echo "$(tput setaf 6)Starting Git Clone/Pull.$(tput setaf 1)"
+ cd ~/
+ echo "$(tput setaf 6)Checking for Directory...$(tput setaf 1)"
+ if [ ! -d "CEmu" ]; then
+ echo "$(tput setaf 5)Found no CEmu Directory."
+ 	echo "$(tput setaf 6)Cloning...$(tput setaf 1)"
+     git clone https://github.com/CE-Programming/CEmu.git -q
+     if [ $? -eq 0 ]; then
+     	echo "$(tput setaf 6)Cloned CEmu." 
+ 	else
+     	echo "$(tput setaf 1)$(tput bold)Clone Failed! Check your Network Connection."
+     	exit
+ 	fi
+ else
+ 	echo "$(tput setaf 5)Found CEmu Directory." 
+ 	echo "$(tput setaf 6)Pulling...$(tput setaf 1)"
+ 	cd ~/CEmu
+     git pull -q 
+     if [ $? -eq 0 ]; then
+     	echo "$(tput setaf 6)Pulled CEmu."
+ 	else
+     	echo "$(tput setaf 1)$(tput bold)Pull Failed! Check your Network Connection."
+     	exit
+ 	fi
+     cd ~/
+ fi
+ 
+ #Make Process
+ echo "$(tput setaf 6)Making... $(tput bold)$(tput setaf 5)Please be patient, this may take a while.$(tput sgr0)$(tput setaf 1)" && mkdir -p ~/CEmu/build && cd ~/CEmu/build && qmake ~/CEmu/gui/qt/CEmu.pro && make > makeOutput.txt && echo "$(tput setaf 6)$(tput bold)CEmu successfully built! $(tput bold)$(tput setaf 5)Run with ./CEmu in ~/CEmu/$(tput sgr0)" && mv ~/CEmu/build/CEmu ~/CEmu
+ if [ ! $? -eq 0 ]; then
+ 	echo "$(tput bold)$(tput setaf 1)Make failed. Check the error above, or makeOutput.txt in ~/CEmu$(tput sgr0)"
+ fi	
+
+----
+====Extra Comments====
+ #This script will automatically download and build the newest version of CEmu. Put it in your cron directories to have it run at certain times.
+ #Change "cd ~/" to the path to where you want CEmu to build. 
+ #I move ~/CEmu/gui/qt/CEmu to ~/CEmu for ease of use. You can either comment that out or change it to wherever you want to move CEmu.
+ #To link CEmu to your PATH so you can run it with "CEmu" open ./bashrc with your favorite text editor and add "export PATH=$PATH:~/Path/to/CEmu"
+
+==Using the Script==
+Now that you have the built script saved, cd to the directory you saved it in. (I saved it in ''~/scripts'') '''cd ~/scripts'''
+
+Once you are in that directory, run '''build-cemu''', or whatever you named your script. You should see something like this pop up: https://usercontent.irccloud-cdn.com/file/tzbg3tYk/
+
+If you already have a ''~/CEmu'' directory, it will try to pull from the repository, and if you do not have the repo already cloned in that directory, it will fail. To change the directories that CEmu is saved to, see the comments in the build script, or check out the next section.
+
+==Editing the Script==
+'''This section is still being worked on.'''
+
+==Running CEmu==
+To run CEmu, just cd to ''~/CEmu/'' and run '''./CEmu''' If you would like to be able to run '''CEmu''' from anywhere in a terminal, follow the steps below.
+====Pointing Your PATH to CEmu====
+To run CEmu with one command ('''CEmu''') follow these steps.
+open your ''bashrc'' file ('''gedit .bashrc''' from your home directory) and paste these lines: ''export PATH=$PATH:~/CEmu'' 
+
+Change ~/CEmu to the folder that your build script made. Save that, and open a new terminal and try to run '''CEmu'''. It should work!
+
+==Automating the Build Script==
+To automate the build script, open up your file manager as root, and go to /etc/ and search cron. You will find 4 folders, just copy/paste your build script into one of the folders with the appropriate names. (''cron.hourly'' for hourly runs, ''cron.daily'' for daily runs, and so on)
