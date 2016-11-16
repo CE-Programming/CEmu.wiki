@@ -8,7 +8,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
 > __`-s [FILE]` | `--send [FILE]`__
 
-> Sends _FILE_ to the emulator. This forces a reload of the ROM. To specify multiple files, simply add a the switch before the argument, i.e:
+> Sends _FILE_ to the emulator. This forces a calculator reset. To specify multiple files, simply add a the switch before the argument, i.e:
 
 > `-s [FILE1] -s [FILE2] -s [FILEN]`
 
@@ -34,7 +34,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
 > __`-t [AUTOTESTFILE]`__ | __`--auto-test [AUTOTESTFILE]`__
 
-> CEmu forces a reload of the ROM and runs _AUTOTESTFILE_ using the AutoTester.
+> CEmu forces a calculator reset and runs _AUTOTESTFILE_ using the AutoTester.
 
 > __`-no-test-dialog`__
 
@@ -69,5 +69,11 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 > __`-n`__ | __`--no-state`__
 
 > Do not load the saved image state from the settings
+
+***
+
+> __`-o`__ | __`--rom-reload`__
+
+> Forces a reload of the ROM, rather than using the saved image state
 
 ***
