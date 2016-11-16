@@ -71,9 +71,3 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 > Do not load the saved image state from the settings
 
 ***
-
-> __`-o`__ | __`--rom-reload`__
-
-> Forces a reload of the ROM, rather than using the saved image state
-
-***
