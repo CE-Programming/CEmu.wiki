@@ -36,7 +36,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
 > CEmu forces a calculator reset and runs _AUTOTESTFILE_ using the AutoTester.
 
-> __`-no-test-dialog`__
+> __`--no-test-dialog`__
 
 > Suppresses the output of the test statistics from the AutoTester
 
