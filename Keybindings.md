@@ -4,18 +4,18 @@
 | Calculator Key| Computer key  | Computer alternate key |
 | ------------- | ------------- | ---------------------- |
 | enter         | Enter         |                        |
+| clear         | Esc           |                        |
 | 2nd           | Semicolon     | Tab                    |
 | alpha         | Apostrophe    | Ctrl                   |
 | sto           | Greater       | X                      |
-| clear         | Esc           |                        |
 | del           | Delete        | Insert                 |
 | math          | Equal         | A                      |
 | apps          | PageUp        | B                      |
 | prgm          | PageDown      | C                      |
 | vars          | Less          | Bar                    |
+| xton          | Underscore    |                        |
 | stat          | End           |                        |
 | mode          | Home          | Backspace              |
-| xton          | Underscore    |                        |
 | neg           | Tilde         | ?                      |
 | add           | +             | QuoteDbl               |
 | sub           | -             | BracketRight           |
@@ -29,10 +29,6 @@
 | sin           | $             | E                      |
 | cos           | %             | F                      |
 | tan           | &             | G                      |
-| down          | Down          |                        |
-| left          | Left          |                        |
-| right         | Right         |                        |
-| up            | Up            |                        |
 | 0             | 0             | Space                  |
 | 1             | 1             | Y                      |
 | 2             | 2             | Z                      |
@@ -47,6 +43,10 @@
 | ,             | ,             | J                      |
 | (             | (             | K                      |
 | )             | )             | L                      |
+| down          | Down          |                        |
+| left          | Left          |                        |
+| right         | Right         |                        |
+| up            | Up            |                        |
 | yequ          | F1            |                        |
 | window        | F2            |                        |
 | zoom          | F3            |                        |
