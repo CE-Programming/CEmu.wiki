@@ -8,7 +8,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
 > __`-s [FILE]` | `--send [FILE]`__
 
-> Sends _FILE_ to the emulator. This forces a calculator reset. To specify multiple files, simply add a the switch before the argument, i.e:
+> Sends _FILE_ to the emulator. This forces a calculator reset. To specify multiple files, simply add a switch before the argument, i.e:
 
 > `-s [FILE1] -s [FILE2] -s [FILEN]`
 
