@@ -8,7 +8,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
 > __`-s [FILE]` | `--send [FILE]`__
 
-> Sends _FILE_ to the emulator. This forces a calculator reset. To specify multiple files, simply add a switch before the argument, i.e:
+> Sends _FILE_ to the emulator. This may force a calculator reset. To specify multiple files, simply add a switch before the argument, i.e:
 
 > `-s [FILE1] -s [FILE2] -s [FILEN]`
 
@@ -69,5 +69,23 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 > __`-n`__ | __`--no-state`__
 
 > Do not load the saved image state from the settings
+
+***
+
+> __`--reload-rom`__
+
+> Force a rom reload
+
+***
+
+> __`--no-reset`__
+
+> Do not reset when sending files (Might cause emulated crashes if not at homescreen)
+
+***
+
+> __`--id [STRING]`__
+
+> Command line arguments are routed to the `STRING` id. This allows you to send commands directly to a current CEmu process. The id is specified in the title of the window; i.e. `CEmu | STRING`.
 
 ***
