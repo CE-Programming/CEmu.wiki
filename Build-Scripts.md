@@ -28,7 +28,7 @@ Below is the script, just paste this into a new file and save it in the director
 
 Now that you have the built script saved, `cd` to the directory you saved it in and run it.
 
-Once it is complete, to run CEmu, just `cd ~/cemu` and execute '`./CEmu`.
+Once it is complete, to run CEmu, just `cd ~/cemu` and execute `./CEmu`.
 
 ## Pointing PATH to CEmu
 To run CEmu with one command i.e `CEmu` follow these steps.
