@@ -4,7 +4,7 @@ To run CEmu from the command line, use the name of the CEmu program followed by 
 
     CEmu <switches>
 
-# Switches
+### Switches
 
     -s <file>, --send <file>
 
