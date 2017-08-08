@@ -1,5 +1,3 @@
-# Command Line Arguments
-
 To run CEmu from the command line, use the name of the CEmu program followed by the various switches. Some switches require an additional argument; see below for the various types of available switches.
 
     CEmu <switches>
