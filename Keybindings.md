@@ -1,6 +1,3 @@
-
-#CEmu Keybindings
-
 | Calculator Key| Computer key  | Computer alternate key |
 | ------------- | ------------- | ---------------------- |
 | `enter`         | Enter         |                        |
