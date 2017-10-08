@@ -6,7 +6,7 @@
 | `enter`         | Enter         |                        |
 | `clear`         | Esc           |                        |
 | `2nd`           | ;             | Tab                    |
-| `alpha`         | '             | Ctrl                   |
+| `alpha`         | '             |                        |
 | `sto`           | >             | X                      |
 | `del`           | Delete        | Insert                 |
 | `math`          | =             | A                      |
