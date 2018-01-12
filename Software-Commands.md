@@ -4,7 +4,7 @@ CEmu offers many software commands that can be executed directly from user progr
 
 **Console Strings**
 
-Write to the CEmu console by using address `0xFB0000` and higher. Terminate output with `0x00` to send string to the console. Use address `0xFC0000` instead to display text with a red foreground color.
+Write to the CEmu console by using address `0xFB0000` and higher. Terminate output with `0x00` to send the string to the console. Use address `0xFC0000` instead to display text with a red foreground color.
 
 **Open Debugger**
 
