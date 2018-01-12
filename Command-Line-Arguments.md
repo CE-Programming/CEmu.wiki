@@ -36,7 +36,7 @@ CEmu forces a calculator reset and executes the file with the AutoTester. `--no-
 
 ---
 
-    -g <settings file>, --settings <settings file>`__
+    -g <settings file>, --settings <settings file>
 
 Uses an external file to load the configured settings. This is uses an `ini` configuration file.
 
@@ -51,6 +51,12 @@ CEmu uses the supplied image file to begin emulation.
     -d <debug file>, --debug-info <debug file>
 
 Imports the debugging information for the CEmu debugger.
+
+---
+
+    --speed <percentage>
+
+Sets the emulation speed for the emulated calculator.
 
 ---
 
