@@ -5,7 +5,7 @@ To start/stop a screen recording, you can:
 
 * Press Shift+Ctrl+X
 * Use the Capture dock to being a recording
-* Select the option from File->Record Animated PNG
+* Select the option from `File->Record Animated PNG`
 
 Once a recording has completed, the animated PNG can be optimized by enabling the `Optimize` checkbox in the Capture dock. This is enabled by default.
 
