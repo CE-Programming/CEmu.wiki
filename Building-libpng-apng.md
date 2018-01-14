@@ -1,5 +1,21 @@
 We support the new animated PNG format, but this requires some custom building to get the functionality we need. Specifically, we need to patch an existing release of libpng to add the animated PNG support.
 
+# Linux
+We have an automated script to help you download and build the latest libpng-apng!
+
+Before running this script, make sure you a compiler installed (GCC/Clang), as well as the zlib development files installed. If you're not sure how, search online for "YOUR_DISTRO_NAME install c compiler" and "YOUR_DISTRO_NAME install zlib dev" for instructions. (We wish we could be more specific, but there are too many distros out there to cover here!)
+
+1. Open a terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
+2. Run: `./gui/qt/capture/get_libpng-apng.sh`
+3. Follow any directions needed on the screen - enjoy!
+
+# Mac OS X
+We have an automated script to help you download and build the latest libpng-apng! Note that for this to work, you may need to XCode and/or pkg-config (from [brew](https://brew.sh/)).
+
+1. Open Terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
+2. Run: `./gui/qt/capture/get_libpng-apng.sh`
+3. Follow any directions needed on the screen - enjoy!
+
 # Windows
 There are two ways you can build libpng-apng: either with [MinGW](http://www.mingw.org/)/[MSYS2](http://www.msys2.org/), or with [MSVC](https://www.visualstudio.com/downloads/).
 
@@ -31,19 +47,3 @@ For all steps requiring downloading and extracting, make sure to download and ex
 11. Once you are done building, copy your `*.lib`, `*.dll`, and `*.pdb` files to a location where you want to store your libpng-apng libraries (e.g. `C:\libpng-apng\lib`). Include the zlib files as well - you WILL need these!
 12. Copy `png.h`, `pngconf.h`, and `pngpriv.h` to a location where you want to store your libpng-apng includes (e.g. `C:\libpng-apng\include`).
 13. That's it - you're done! For MSVC builds of CEmu, you will need to set the following environment variables for QMake/Qt Creator: `LIBPNG_APNG_LIB`, `ZLIB_LIB`, and `LIBPNG_APNG_INCLUDE`, pointing to their respective folders.
-
-# Mac OS X
-We have an automated script to help you download and build the latest libpng-apng! Note that for this to work, you may need to XCode and/or pkg-config (from [brew](https://brew.sh/)).
-
-1. Open Terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
-2. Run: `./gui/qt/capture/get_libpng-apng.sh`
-3. Follow any directions needed on the screen - enjoy!
-
-# Linux
-We have an automated script to help you download and build the latest libpng-apng!
-
-Before running this script, make sure you a compiler installed (GCC/Clang), as well as the zlib development files installed. If you're not sure how, search online for "YOUR_DISTRO_NAME install c compiler" and "YOUR_DISTRO_NAME install zlib dev" for instructions. (We wish we could be more specific, but there are too many distros out there to cover here!)
-
-1. Open a terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
-2. Run: `./gui/qt/capture/get_libpng-apng.sh`
-3. Follow any directions needed on the screen - enjoy!
