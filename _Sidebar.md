@@ -1,6 +1,7 @@
 * [Getting Started](https://github.com/CE-Programming/CEmu/wiki)
 * **Documentation**
    * [Keybindings](https://github.com/CE-Programming/CEmu/wiki/Keybindings)
+   * [Sending Files](https://github.com/CE-Programming/CEmu/wiki/Sending-Files)
    * [Command Line Arguments](https://github.com/CE-Programming/CEmu/wiki/Command-Line-Arguments)
 * **Debugging**
    * [Basic Features](https://github.com/CE-Programming/CEmu/wiki/Basic-Debugging-Features)
