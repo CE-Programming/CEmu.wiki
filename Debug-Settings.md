@@ -19,7 +19,7 @@ This option adds a space between the operand and the opcode in the disassembly v
 Because the calculator uses Direct Memory Access (DMA) in order to move data to the LCD and USB, this results in cycle stealing from the actual CPU. If you do not wish to have these cycle steals interfere with your calculations, simply enable this checkbox.
 
 ### _Emulate Pre-Revision I_
-Pre-Revision I simply makes interrupt mode 2 (IM 2) funtion and behave as it should. Currently, all models after hardware revision I treat IM 2 as IM 0. If you find this annoying, feel free to [send an email to TI](mailto:ti-cares@ti.com).
+Pre-Revision I simply makes interrupt mode 2 (IM 2) function and behave as it should. Currently, all models after hardware revision I treat IM 2 as IM 0. If you find this annoying, feel free to [send an email to TI](mailto:ti-cares@ti.com).
 
 ### _Text Size_
 This controls the size of text across the different debugging features.
