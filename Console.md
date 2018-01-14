@@ -1,0 +1,1 @@
+The console displays information from the CEmu process such as initialization and reset configurations. Using software commands, it is also writable to. If you right-click on a number in the console, you can open a memory view at that address for even more efficient debugging, or even set/toggle breakpoints and watchpoints.
