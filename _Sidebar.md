@@ -2,6 +2,7 @@
 * **Documentation**
    * [Keybindings](https://github.com/CE-Programming/CEmu/wiki/Keybindings)
    * [Sending Files](https://github.com/CE-Programming/CEmu/wiki/Sending-Files)
+   * [Screen Captures](https://github.com/CE-Programming/CEmu/wiki/Screen-Captures)
    * [Command Line Arguments](https://github.com/CE-Programming/CEmu/wiki/Command-Line-Arguments)
 * **Debugging**
    * [Basic Features](https://github.com/CE-Programming/CEmu/wiki/Basic-Debugging-Features)
