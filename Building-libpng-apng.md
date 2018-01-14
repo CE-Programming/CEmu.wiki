@@ -19,7 +19,7 @@ We have an automated script to help you download and build the latest libpng-apn
 # Windows
 There are two ways you can build libpng-apng: either with [MinGW](http://www.mingw.org/)/[MSYS2](http://www.msys2.org/), or with [MSVC](https://www.visualstudio.com/downloads/).
 
-If you are using [MinGW](http://www.mingw.org/)/[MSYS2](http://www.msys2.org/), follow the steps below for Linux, substituting as necessary.
+If you are using [MinGW](http://www.mingw.org/)/[MSYS2](http://www.msys2.org/), follow the [steps above](https://github.com/CE-Programming/CEmu/wiki/Building-libpng-apng#linux) for Linux, substituting as necessary.
 
 If you are using [MSVC](https://www.visualstudio.com/downloads/), these are the steps for you! 
 
