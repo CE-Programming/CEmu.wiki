@@ -10,6 +10,7 @@
    * [Software Commands](https://github.com/CE-Programming/CEmu/wiki/Software-Commands)
    * [Memory Visualizer](https://github.com/CE-Programming/CEmu/wiki/Memory-Visualizer)
    * [Console](https://github.com/CE-Programming/CEmu/wiki/Console)
+   * [Neat Features](https://github.com/CE-Programming/CEmu/wiki/Neat-Features)
 * **Building CEmu**
    * [Building](https://github.com/CE-Programming/CEmu/wiki/Building-CEmu)
    * [Building libpng-apng](https://github.com/CE-Programming/CEmu/wiki/Building-libpng-apng)
