@@ -1,4 +1,4 @@
-After downloading the source (you can clone the repo or just [get the zip](https://github.com/CE-Programming/CEmu/archive/master.zip)):
+After downloading the full source (you can either clone the repo recursively or just [get the zip](https://github.com/CE-Programming/CEmu/archive/master.zip) + its submodules):
 
 ## Building libpng-apng
 CEmu uses Animated PNGs ("APNG") to record the screen efficiently. This requires an appropriate libpng version on your system, you must first follow the guide [on this page](https://github.com/CE-Programming/CEmu/wiki/Building-libpng-apng) in order to properly build the library for your system.
