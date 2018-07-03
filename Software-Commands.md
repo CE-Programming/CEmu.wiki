@@ -27,7 +27,7 @@ Set a breakpoint address. Write `3` to address `0xffffff`. Register DE = breakpo
     ld     (hl),3
 ```
 
-**Set Breakpoint**
+**Remove Breakpoint**
 
 Remove a breakpoint address. Write `4` to address `0xffffff`. Register DE = breakpoint address.
 
