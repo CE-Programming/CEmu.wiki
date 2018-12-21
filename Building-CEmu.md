@@ -13,13 +13,17 @@ CEmu uses Animated PNGs ("APNG") to record the screen efficiently. This requires
 
 ## Build issues and solutions
 
-* If you're on macOS or Linux, you may need to force update your PATH to have Qt's `bin/` folder prepended (i.e. edit your shell's profile (for example ~/.bashrc), and add the line:  
-  `export PATH=<path to Qt directory>/bin:$PATH`  
-  You may need to run this command under linux as well: `sudo apt-get install git qt5-default`
+* If you're on macOS or Linux, you may need to force update your PATH to have Qt's `bin/` folder prepended (i.e. edit your shell's profile (for example ~/.bashrc), and add the line: `export PATH=<path to Qt directory>/bin:$PATH`  
+You may need to run this command under Linux as well: `sudo apt-get install git qt5-default`
 
 * If you're on macOS or Linux and use Qt Creator, you may need to launch it from the terminal to avoid potential pkg-config issues (for instance, not correctly finding libpng).
 
 * If you're on macOS, CEmu might not launch from Qt Creator, with the default settings. You should then untick some checkboxes in the [project's settings](https://i.imgur.com/44zwQMU.png).
+
+* If you're on macOS, some dependencies like libarchive may not be available through pkg-config directly.  
+To solve this, do what brew recommends, i.e. append/prepend its path directly to the env var:  
+`export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig:$PKG_CONFIG_PATH"` in your `.bash_profile` / `.zshrc`.  
+When doing such modifications, you'll then have to launch Qt Creator from your terminal (just `open path_to_.app`).
 
 * If you encounter a build error with something like `lto-wrapper failed`, try removing the `-flto` option in the .pro file and rebuild (`qmake` etc.).
 
