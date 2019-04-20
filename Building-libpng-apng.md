@@ -6,14 +6,14 @@ We have an automated script to help you download and build the latest libpng-apn
 Before running this script, make sure you a compiler installed (GCC/Clang), as well as the zlib development files installed. If you're not sure how, search online for "YOUR_DISTRO_NAME install c compiler" and "YOUR_DISTRO_NAME install zlib dev" for instructions. (We wish we could be more specific, but there are too many distros out there to cover here!)
 
 1. Open a terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
-2. Run: `./gui/qt/capture/get_libpng-apng.sh`
+2. Run: `cd ./gui/qt/capture && ./get_libpng-apng.sh`
 3. Follow any directions needed on the screen - enjoy!
 
 # Mac OS X
 We have an automated script to help you download and build the latest libpng-apng! Note that for this to work, you may need to XCode and/or pkg-config (from [brew](https://brew.sh/)).
 
 1. Open Terminal and navigate to the CEmu source tree. (e.g. `cd ~/Downloads/CEmu`)
-2. Run: `./gui/qt/capture/get_libpng-apng.sh`
+2. Run: `cd ./gui/qt/capture && ./get_libpng-apng.sh`
 3. Follow any directions needed on the screen - enjoy!
 
 # Windows
