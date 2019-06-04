@@ -9,4 +9,4 @@ To start/stop a screen recording, you can:
 
 Once a recording has completed, the animated PNG can be optimized by enabling the `Optimize` checkbox in the Capture dock. This is enabled by default.
 
-The frameskip option controls how many emulated frames should be skipped. You can use this in order to help reduce the output size of the recording if nesassary.
+The frameskip option controls how many emulated frames should be skipped. You can use this in order to help reduce the output size of the recording if necessary.
