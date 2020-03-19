@@ -2,7 +2,7 @@ To make sure CEmu launches correctly on recent macOS versions (especially 10.15/
 1. Build it normally
 2. `cd` where the built `.app` is.
 3. `macdeployqt CEmu.app`
-4. `sudo codesign --deep --force --verify --verbose --sign "Developer ID Application: Adrien Bertrand (Z3B7V95FNU)" --options runtime CEmu.app`
+4. `sudo codesign --deep --force --verify --verbose --sign "Developer ID Application: Adrien Bertrand (Z3B7V95FNU)" --timestamp --options runtime CEmu.app`
 5. `ditto -ck --rsrc --sequesterRsrc CEmu.app CEmu.zip`
 6. `xcrun altool --notarize-app --primary-bundle-id "com.adriweb.CEmu" --username "..." --asc-provider "..." -t osx --file CEmu.zip`
 7. Get the Request UUID from the command above
