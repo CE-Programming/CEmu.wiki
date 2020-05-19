@@ -2,7 +2,7 @@ Download the full source: `git clone --recursive https://github.com/CE-Programmi
 
 ## Building libpng-apng
 CEmu uses Animated PNGs ("APNG") to record the screen efficiently. This requires an appropriate libpng version on your system, you must first follow the guide [on this page](https://github.com/CE-Programming/CEmu/wiki/Building-libpng-apng) in order to properly build the library for your system.
-After 
+ 
 ## Building CEmu from the source
 
 1. Get the [latest Qt5 SDK](https://www.qt.io/download-qt-installer) for your OS.  
