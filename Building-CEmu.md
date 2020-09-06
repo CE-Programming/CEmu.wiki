@@ -27,5 +27,6 @@ When doing such modifications, you'll then have to launch Qt Creator from your t
 
 * If you encounter a build error with something like `lto-wrapper failed`, try removing the `-flto` option in the .pro file and rebuild (`qmake` etc.).
 
+* If you have the required packages but still have qmake complain, make sure you have `pkg-config` installed.
 ## Extra information
 If you are using linux, use `sudo make install` to integrate with your desktop.
