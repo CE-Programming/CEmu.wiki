@@ -94,3 +94,9 @@ Command line arguments are routed to the specified CEmu id. This allows you to s
 
 
 Launch the program specified by prgm.
+
+---
+
+    -?, -h, --help
+
+Lists all available command line arguments. (Not all of them are on this page.)
