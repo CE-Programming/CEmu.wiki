@@ -89,3 +89,8 @@ Do not reset when sending files (Might cause emulated crashes if not at homescre
 Command line arguments are routed to the specified CEmu id. This allows you to send commands directly to a current CEmu process. The id is specified in the title of the window; i.e. `CEmu | Calculator` would have id `Calculator`.
 
 ---
+
+    --launch <prgm>
+
+
+Launch the program specified by prgm.
