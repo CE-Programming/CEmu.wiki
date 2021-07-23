@@ -6,6 +6,9 @@ This page will guide you through the initial setup and configuration.
 
 You can download the latest release of CEmu from [this](https://ce-programming.github.io/CEmu/) page. Be sure to select the proper download for your OS.
 
+If you want to download the latest build of the master branch (not the latest release), it may be available here for [Windows](https://jacobly.com/CEmu/master/CEmu64.exe), [Linux](https://jacobly.com/CEmu/master/CEmu), [macOS](https://github.com/CE-Programming/CEmu/files/6373175/CEmu_mac_beta_v2.dmg.zip) _(a bit less up-to-date)_.
+
+
 ### Running
 
 When you first run CEmu, you will be presented with this screen:
