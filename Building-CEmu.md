@@ -5,11 +5,13 @@ CEmu uses Animated PNGs ("APNG") to record the screen efficiently. This requires
  
 ## Building CEmu from the source
 
-1. Get the [latest Qt5 SDK](https://www.qt.io/download-qt-installer) for your OS.  
+1. Get the [latest Qt SDK](https://www.qt.io/download-qt-installer) for your OS (Qt 5 and 6 are supported).  
 
 2. Now you have two options to actually build CEmu:
   * In a shell, `cd` to the project's `/gui/qt/` folder and type `qmake -r CEmu.pro && make`
   * Open the .pro file with Qt Creator, set it up (default project settings should be fine), and hit Build.
+
+(Note that you can also use CMake if you want - check the CI for an example)
 
 ## Build issues and solutions
 
