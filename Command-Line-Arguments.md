@@ -90,6 +90,12 @@ Command line arguments are routed to the specified CEmu id. This allows you to s
 
 ---
 
+    --screenshot <file>
+
+Saves a PNG screenshot of the calculator display to the given filepath. Only used when also using `--id` to send a command to a running process.
+
+---
+
     --launch <prgm>
 
 
