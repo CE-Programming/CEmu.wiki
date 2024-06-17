@@ -12,7 +12,7 @@
 ## Features
 
 ### _Disassembly_
-This shows the current assembly code that is executing. You can step throug instructions by using the `Debug Control` dock. You an import a `.lab` or `.map` file in order to change addresses into readable equates by pressing the `Load...` button. You can then use these equates across all debugging features.
+This shows the current assembly code that is executing. You can step throug instructions by using the `Debug Control` dock. You can import a `.lab` or `.map` file in order to change addresses into readable equates by pressing the `Load...` button. You can then use these equates across all debugging features.
 
 ### _Breakpoints_
 Execution breakpoints trigger whenever the emulated Program Counter (PC) reaches the specified address. This is useful for stepping through code to determine which routines may be giving issues. It is also useful for observing how CPU registers and memory are affected at each breakpoint address. You can set breakpoints from the `Break / Watch / Port` debug dock.
