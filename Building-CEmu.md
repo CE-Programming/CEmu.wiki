@@ -15,6 +15,8 @@ Note: the initial build (more specifically the first cmake configuration) will t
 
 If you already have the dependencies installed/available on your system, you can just use CMake as usual to build CEmu.
 
+pkg-config is required. The Ninja generator is preferred.
+
 # More "manual" build (old way)
 
 ### Building libpng-apng
