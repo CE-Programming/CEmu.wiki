@@ -1,14 +1,28 @@
-First, download the full source: `git clone --recursive https://github.com/CE-Programming/CEmu.git` or just [get the zip](https://github.com/CE-Programming/CEmu/archive/master.zip) and its submodules.
+First, download the full source: `git clone --recursive https://github.com/CE-Programming/CEmu.git`.  
+You can also [get the zip](https://github.com/CE-Programming/CEmu/archive/master.zip) (but don't forget to download the submodules too).
 
 With version 2.0, we have added full CMake compatibility to the build system (qmake is still supported), for both Qt5 and Qt6.
-This greatly simplifies building, and even more so if you have [vcpkg](https://vcpkg.io/) installed.
+This greatly simplifies building, and even more so if you have [vcpkg](https://vcpkg.io/) installed as all the dependencies are taken care of internally.
 
 # Building with CMake+vcpkg integration (preferred)
 
 This allows you not to have any dependencies installed already, as it will take care of everything.  
-You likely want the cmake `-DDEPS_RELEASE_ONLY=ON` option to minimize deps building.  
-Note that you should use a preset (we provide a few) that fits your setup and desired option.  
-Using an IDE that supports this (Visual Studio, Clion...) makes it even simpler.  
+You will likely want to use the CMake option `-DDEPS_RELEASE_ONLY=ON` to minimize deps building.  
+Note that you should use a preset (we provide [a few](https://github.com/CE-Programming/CEmu/blob/master/gui/qt/CMakePresets.json)) that fits your setup and desired option.  
+Using an IDE that supports this (Visual Studio, Clion...) makes it even simpler.
+
+Example for a Qt6 CEmu release build for arm macOS (using ninja as the generator is preferred, but not required):
+```bash
+# Step 0, be where you need to be
+cd CEmu/gui/qt
+
+# Step 1, configure
+cmake -G Ninja --preset Mac-arm64-Qt6 -DDEPS_RELEASE_ONLY=ON
+
+# Step 2, build (it will be in the CEmu.build folder)
+cmake --build --preset Mac-arm64-Qt6-Release
+```
+
 Note: the initial build (more specifically the first cmake configuration) will take some time for the deps to be ready, but that's expected.
 
 # Building with CMake (without vcpkg)
