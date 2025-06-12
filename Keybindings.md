@@ -1,7 +1,7 @@
 | Calculator | Computer 1 | Computer 2 | Computer 3 |
 | ---------- | ---------- | ---------- | ---------- |
 | enter      | Enter      |            |            |
-| 2nd        | ;          |            |            |
+| 2nd        | ;          | Tab        |            |
 | alpha      | '          |            |            |
 | sto→       | >          | X          |            |
 | clear      | Esc        |            |            |
