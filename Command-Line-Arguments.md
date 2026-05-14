@@ -103,6 +103,42 @@ Launch the program specified by prgm.
 
 ---
 
+    --keys <sequence>
+
+Presses physical calculator keys from a comma-separated sequence.
+
+Examples:
+
+    --keys clear,clear,clear,1,2,3,+,4,5,6,enter
+    --keys 2nd,mode,delay:250,enter
+    --keys down:right,delay:100,up:right
+
+The sequence parser is exact and case-sensitive. It does not trim spaces.
+
+Supported sequence steps:
+
+* `keyName` or `press:keyName`: press and release a key
+* `delay:<ms>`: wait for the specified number of milliseconds
+* `hold:keyName:<ms>`: hold a key for the specified number of milliseconds, then release it
+* `down:keyName`: press and hold a key
+* `up:keyName`: release a key
+
+Accepted key names:
+
+    graph, trace, zoom, window, wind, y=, yequ, 2nd, mode, del,
+    on, sto, ln, log, ^2, sq, -1, inv, math, alpha,
+    0, 1, 4, 7, comma, sin, apps, xton, xtn,
+    dot, 2, 5, 8, lpar, cos, prgm, stat,
+    (-), neg, 3, 6, 9, rpar, tan, vars,
+    enter, +, add, -, sub, *, mul, /, div, ^, pow, clear, clr,
+    down, left, right, up
+
+The literal punctuation key names `,`, `.`, `(`, and `)` are also accepted, but `,` cannot be used directly in `--keys` because comma separates sequence steps. Use `comma` instead.
+
+When used with `--id`, the key sequence is sent to the matching running CEmu process.
+
+---
+
     -?, -h, --help
 
 Lists all available command line arguments. (Not all of them are on this page.)
