@@ -1,4 +1,4 @@
-To run CEmu from the command line, use the name of the CEmu program followed by the various switches. Some switches require an additional argument; see below for the various types of available switches.
+To run CEmu from the command line, use the name of the CEmu program followed by the desired switches. Some switches require an additional argument, as shown below.
 
     CEmu <switches>
 
@@ -36,9 +36,21 @@ CEmu forces a calculator reset and executes the file with the AutoTester. `--no-
 
 ---
 
+    --lua-script <script>
+
+Runs a Lua script after the emulator is initialized. This switch may be repeated to run multiple scripts and can also be sent to an existing CEmu process with `--id`.
+
+---
+
     -g <settings file>, --settings <settings file>
 
-Uses an external file to load the configured settings. This is uses an `ini` configuration file.
+Uses an external `ini` file to load the configured settings. This switch is ignored when sending commands to an existing CEmu process.
+
+---
+
+    --no-settings
+
+Does not restore or save settings for this run.
 
 ---
 
@@ -56,7 +68,7 @@ Imports the debugging information for the CEmu debugger.
 
     --speed <percentage>
 
-Sets the emulation speed for the emulated calculator.
+Sets the emulation speed percentage. The value is clamped to the range 0 through 500; the command-line help recommends increments of 10.
 
 ---
 
@@ -68,36 +80,41 @@ Sets CEmu to run at unthrottled speed after boot.
 
     -n, --no-state
 
-Do not load the saved image state from the settings
+Does not load the saved image state from disk.
 
 ---
 
     --reload-rom
 
-Force a rom reload
+Forces a ROM reload.
 
 ---
 
     --no-reset
 
-Do not reset when sending files (Might cause emulated crashes if not at homescreen)
+Does not reset before sending files or starting an AutoTester run. This may cause emulated crashes if the calculator is not at the home screen.
 
 ---
 
-    --id <string id>
+    -c <id>, --id <id>
 
 Command line arguments are routed to the specified CEmu id. This allows you to send commands directly to a current CEmu process. The id is specified in the title of the window; i.e. `CEmu | Calculator` would have id `Calculator`.
 
 ---
 
+    --ipc-only
+
+Sends commands only to an existing CEmu process with the selected id. If that process is not running, CEmu reports an error instead of creating a new emulator instance. The default id is `Calculator` when `--id` is omitted.
+
+---
+
     --screenshot <file>
 
-Saves a PNG screenshot of the calculator display to the given filepath. Only used when also using `--id` to send a command to a running process.
+Saves a PNG screenshot of the calculator display to the given path. This is an IPC-only command for an already-running process; it is normally used with `--id` and `--ipc-only`.
 
 ---
 
     --launch <prgm>
-
 
 Launch the program specified by prgm.
 
@@ -139,6 +156,30 @@ When used with `--id`, the key sequence is sent to the matching running CEmu pro
 
 ---
 
+    --usb <selector|disconnect>
+
+Connects a physical USB device selected by `VID:PID` or `bus#address`. Pass `disconnect` to disconnect the current physical USB device. This can also be sent to an existing CEmu process with `--id`.
+
+---
+
+    --fullscreen <mode>
+
+Selects the startup display mode: `0` for a normal window, `1` for the full application in fullscreen, or `2` for the calculator LCD in fullscreen. Other values are ignored.
+
+---
+
+    --reset
+
+Deletes CEmu's configuration directory before startup, resetting its configuration files.
+
+---
+
+    -v, --version
+
+Prints the CEmu version and Git revision, then exits.
+
+---
+
     -?, -h, --help
 
-Lists all available command line arguments. (Not all of them are on this page.)
+Lists all available command line arguments, then exits. `-?` is available on Windows.
