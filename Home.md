@@ -1,30 +1,31 @@
-Welcome to the CEmu wiki!
+CEmu emulates the TI-84 Plus CE and TI-83 Premium CE families, including Python Edition models. It also supports TI-82 Advanced Edition Python ROMs.
 
-This page will guide you through the initial setup and configuration.
+## Download
 
-### Download
+Choose the [latest stable release](https://github.com/CE-Programming/CEmu/releases/latest) for your operating system and processor. The [nightly builds](https://github.com/CE-Programming/CEmu/releases/tag/nightly) follow `master`. This wiki covers CEmu 3.0, so some features may be missing in older releases.
 
-You can download the latest release of CEmu from [GitHub directly](https://github.com/CE-Programming/CEmu/releases/latest). Be sure to select the proper download for your OS.  
-_If you want to download the latest automatic build of the master branch (not the latest release), it is available in our ["nightly" release](https://github.com/CE-Programming/CEmu/releases/nightly)._
+## Running
 
+You need a ROM image from your own calculator. On first launch, choose one of the two options in **CEmu Setup**.
 
-### Running
+- **Browse my computer for a ROM image** opens an existing `.rom` file.
+- **Create a ROM image from your calculator** starts the dump wizard. Click **Save Program**, transfer the dumper to the calculator, and follow the instructions for your OS version. Copy the `ROMData` variables back to your computer, drop the segments into the wizard, and choose where to save the ROM.
 
-When you first run CEmu, you will be presented with this screen:
+You can reopen the wizard from **Calculator > Rom setup wizard**. For the Python App and ARM coprocessor, see [Python Edition](https://github.com/CE-Programming/CEmu/wiki/Python-Edition).
 
+## Arrange the window
 
-![CEmu Wizard](https://i.imgur.com/GRaXnwp.png)
+Use **Docks** for everyday tools such as the keypad, variables, and screen capture. **Debug** contains the debuggers and hardware views.
 
+1. Check **Docks > Enable UI edit mode**.
+2. Drag a dock by its title bar. Drop it beside another dock to split the space, or on top to group them as tabs.
+3. Turn off edit mode to lock the layout. Use **File > Export > Window configuration** to save it and **File > Import > Window configuration** to switch back later.
 
-If you need to dump a ROM image from your physical calculator, press the green plus button and follow the onscreen directions. Otherwise, select the ROM image from your computer.
+If a dock goes missing, reopen it from its menu. **Extras > Reset GUI docks** restores the default layout.
 
-### Dock Interface
+## Try it out
 
-CEmu uses a highly customizable dock-style interface. Drag and drop to move tabs and windows around on the screen, and choose which docks are available in the 'Docks' menu in the topmost bar. Be sure that 'Enable UI edit mode' is selected when laying out your interface.
-
-It is generally easiest to close all the docks first, and then drag and drop them where you please until you have a configuration that suites you.
-
-### Keypad
-
-You can interact with the keypad using the mouse or by using the keyboard on your computer. For the appropriate keybindings, please see [this](https://github.com/CE-Programming/CEmu/wiki/Keybindings) page.
-
+- Click the keypad or [use your computer keyboard](https://github.com/CE-Programming/CEmu/wiki/Keybindings).
+- [Transfer a program](https://github.com/CE-Programming/CEmu/wiki/Sending-Files) and launch it from the Variables dock.
+- [Take a screenshot or record an animation](https://github.com/CE-Programming/CEmu/wiki/Screen-Captures).
+- Explore [Neat Features](https://github.com/CE-Programming/CEmu/wiki/Neat-Features) for shortcuts and debugging tips.
