@@ -1,3 +1,5 @@
+> **Historical benchmarks.** These measurements cover early versions of CEmu on an Intel Mac running macOS 10.14. For current build instructions, see [Building CEmu](https://github.com/CE-Programming/CEmu/wiki/Building-CEmu).
+
 So, I've been comparing versions and builds, with various toolchains and Qt versions too.
 Tests were done on macOS 10.14 on a 6-core i7-8850H with 16 GB of RAM... results are _odd_.
 
