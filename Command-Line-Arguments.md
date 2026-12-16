@@ -1,12 +1,38 @@
-To run CEmu from the command line, use the name of the CEmu program followed by the desired switches. Some switches require an additional argument, as shown below.
+Run `CEmu --help` to see the options available in your build. In these examples, replace `CEmu` with the path to your executable if necessary. On macOS, the executable is inside `CEmu.app/Contents/MacOS/`.
 
-    CEmu <switches>
+## Examples
 
-### Switches
+Start an instance with a distinct ID, then send commands to it from another terminal. Wait for the calculator home screen before sending keys.
+
+```sh
+CEmu --id Demo --rom my.rom
+```
+
+```sh
+CEmu --id Demo --ipc-only --keys "clear,1,+,2,enter"
+```
+
+Wait until the result is visible, then save the screen.
+
+```sh
+CEmu --id Demo --ipc-only --screenshot result.png
+```
+
+With `--ipc-only`, a typo in the ID produces an error without starting another instance.
+
+For scripted tests without a window, see the separate [cemu-headless protocol](https://github.com/CE-Programming/CEmu/blob/master/tests/autotester/headless_protocol.md).
+
+## Run a test
+
+Open **Debug > AutoTester** to load a [JSON test configuration](https://github.com/CE-Programming/CEmu/blob/master/tests/autotester/json_file_documentation.txt). Use **Browse** to choose a file, **(Re)Load** after editing it, and **Launch test** to run it. The **Get CRC** section can calculate an expected hash for a memory region. Choose a preset such as **All VRAM (LCD set in 16bpp)** or enter a start address and size, then click **Refresh**.
+
+To repeat a test from the command line, run `CEmu --auto-test test.json --no-test-dialog`. See `--no-reset` below if the test needs an existing calculator state.
+
+## Switches
 
     -s <file>, --send <file>
 
-Sends the file to the emulator. This may force a calculator reset. To specify multiple files, use multiple switches, i.e:
+Sends the file to the emulator. By default CEmu resets the calculator before sending. Repeat the switch to send multiple files.
 
     -s <file 1> -s <file 2> -s <file n>
 
@@ -26,19 +52,25 @@ Behaves just like the `-s` switch, but forces files to be stored in RAM.
 
     -r <rom file>, --rom <rom file>
 
-Forces CEmu to load a new rom rather than the preconfigured ROM image.
+Loads the specified calculator ROM.
 
 ---
 
     -t <autotester file>, --auto-test <autotester file> [--no-test-dialog]
 
-CEmu forces a calculator reset and executes the file with the AutoTester. `--no-test-dialog` is optional and suppresses the output of the test statistics from the AutoTester.
+Runs an AutoTester configuration. By default CEmu resets the calculator first. Add `--no-test-dialog` to suppress the results dialog.
 
 ---
 
     --lua-script <script>
 
-Runs a Lua script after the emulator is initialized. This switch may be repeated to run multiple scripts and can also be sent to an existing CEmu process with `--id`.
+Runs a [Lua script](https://github.com/CE-Programming/CEmu/wiki/Lua-Scripting) after the emulator is initialized. This switch may be repeated to run multiple scripts and can also be sent to an existing CEmu process with `--id`.
+
+---
+
+    --arm-gdb-port <port>
+
+Starts the [ARM GDB server](https://github.com/CE-Programming/CEmu/blob/master/docs/arm-gdb.md) on `127.0.0.1` at startup. The port must be between 1 and 65535. This option is available in builds with coprocessor debugging enabled. For a running instance, use **Debug > ARM GDB Server**.
 
 ---
 
@@ -62,13 +94,13 @@ CEmu uses the supplied image file to begin emulation.
 
     -d <debug file>, --debug-info <debug file>
 
-Imports the debugging information for the CEmu debugger.
+Imports the debugger settings file at startup.
 
 ---
 
     --speed <percentage>
 
-Sets the emulation speed percentage. The value is clamped to the range 0 through 500; the command-line help recommends increments of 10.
+Sets the emulation speed percentage. The value is clamped to the range 0 through 500. The command-line help recommends increments of 10.
 
 ---
 
@@ -98,7 +130,7 @@ Does not reset before sending files or starting an AutoTester run. This may caus
 
     -c <id>, --id <id>
 
-Command line arguments are routed to the specified CEmu id. This allows you to send commands directly to a current CEmu process. The id is specified in the title of the window; i.e. `CEmu | Calculator` would have id `Calculator`.
+Routes commands to the instance named in the window title, or starts one with that ID. For example, `CEmu | Calculator` has the ID `Calculator`. Startup-only settings such as `--settings`, `--debug-info`, `--fullscreen`, and `--arm-gdb-port` are not forwarded.
 
 ---
 
@@ -116,7 +148,7 @@ Saves a PNG screenshot of the calculator display to the given path. This is an I
 
     --launch <prgm>
 
-Launch the program specified by prgm.
+Types the calculator program name using the PRGM menu. Use uppercase letters, digits, and `@` for θ. Start from the calculator home screen.
 
 ---
 
@@ -158,19 +190,19 @@ When used with `--id`, the key sequence is sent to the matching running CEmu pro
 
     --usb <selector|disconnect>
 
-Connects a physical USB device selected by `VID:PID` or `bus#address`. Pass `disconnect` to disconnect the current physical USB device. This can also be sent to an existing CEmu process with `--id`.
+Connects a [physical USB device](https://github.com/CE-Programming/CEmu/wiki/USB-Devices) selected by `VID:PID` or `bus#address`. Pass `disconnect` to disconnect the current physical USB device. This can also be sent to an existing CEmu process with `--id`.
 
 ---
 
     --fullscreen <mode>
 
-Selects the startup display mode: `0` for a normal window, `1` for the full application in fullscreen, or `2` for the calculator LCD in fullscreen. Other values are ignored.
+Selects the startup display mode. Use `0` for a normal window, `1` for the full application in fullscreen, or `2` for the calculator LCD in fullscreen. Other values are ignored.
 
 ---
 
     --reset
 
-Deletes CEmu's configuration directory before startup, resetting its configuration files.
+**Deletes CEmu's configuration directory** before startup. To run once with default settings while preserving your configuration, use `--no-settings`.
 
 ---
 
@@ -183,3 +215,9 @@ Prints the CEmu version and Git revision, then exits.
     -?, -h, --help
 
 Lists all available command line arguments, then exits. `-?` is available on Windows.
+
+---
+
+    --help-all
+
+Includes the generic Qt options in the help output.
