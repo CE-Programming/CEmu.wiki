@@ -1,68 +1,109 @@
-First, download the full source: `git clone --recursive https://github.com/CE-Programming/CEmu.git`.  
-You can also [get the zip](https://github.com/CE-Programming/CEmu/archive/master.zip) (but don't forget to download the submodules too).
+This guide covers the **CEmu 3.0 desktop app** on Windows, macOS, and Linux.
+The project includes [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake), which downloads and builds Qt 6 and the other dependencies, including libpng with animated PNG support.
+You don't need to install Qt or vcpkg separately.
 
-With version 2.0, we have added full CMake compatibility to the build system (qmake is still supported), for both Qt5 and Qt6.
-This greatly simplifies building, and even more so if you have [vcpkg](https://vcpkg.io/) installed as all the dependencies are taken care of internally.
+## 1. Install the build tools
 
-# Building with CMake+vcpkg integration (preferred)
+You need Git, [CMake 3.24 or newer](https://cmake.org/download/), [Ninja](https://ninja-build.org/), `patch`, and a compiler with C11 and C++20 support.
+The first build needs an internet connection to download the dependencies.
 
-This allows you not to have any dependencies installed already, as it will take care of everything.  
-You will likely want to use the CMake option `-DDEPS_RELEASE_ONLY=ON` to minimize deps building.  
-Note that you should use a preset (we provide [a few](https://github.com/CE-Programming/CEmu/blob/master/gui/qt/CMakePresets.json)) that fits your setup and desired option.  
-Using an IDE that supports this (Visual Studio, Clion...) makes it even simpler.
+### Windows
 
-Example for a Qt6 CEmu release build for arm macOS (using ninja as the generator is preferred, but not required):
-```bash
-# Step 0, be where you need to be
-cd CEmu/gui/qt
+Install Visual Studio 2022 or newer with **Desktop development with C++** and the Windows SDK.
+Install Git for Windows (which includes `patch.exe`) and Perl.
+Open a **Developer Command Prompt** or **Developer PowerShell** configured for the target architecture (x64 or ARM64).
+Check that `cmake --version` and `ninja --version` work in that shell.
 
-# Step 1, configure
-cmake -G Ninja --preset Mac-arm64-Qt6 -DDEPS_RELEASE_ONLY=ON
+### macOS
 
-# Step 2, build (it will be in the CEmu.build folder)
-cmake --build --preset Mac-arm64-Qt6-Release
+The bundled Qt requires macOS 14.4 or newer. Install the Xcode Command Line Tools with the macOS 15 SDK or newer.
+Homebrew users can install the remaining tools with this command.
+
+```sh
+brew install cmake ninja pkg-config
 ```
 
-Note: the initial build (more specifically the first cmake configuration) will take some time for the deps to be ready, but that's expected.
+### Linux
 
-# Building with CMake (without vcpkg)
+Install the development headers for D-Bus, Fontconfig, FreeType, X11/XCB, xkbcommon, and udev.
+On Ubuntu, the following commands install the toolchain and the packages used by the [Linux workflow](https://github.com/CE-Programming/CEmu/blob/master/.github/workflows/build.linux.workflow.yml).
 
-If you already have the dependencies installed/available on your system, you can just use CMake as usual to build CEmu.
+```sh
+sudo apt-get update
+sudo apt-get install build-essential git cmake ninja-build pkg-config patch perl \
+  libdbus-1-dev libfontconfig1-dev libfreetype6-dev libxcb-cursor-dev \
+  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev \
+  libxkbcommon-dev libxkbcommon-x11-dev libegl1-mesa-dev libudev-dev libusb-1.0-0-dev
+```
 
-pkg-config is required. The Ninja generator is preferred.
+Check `cmake --version` before continuing. Ubuntu 22.04 ships CMake 3.22, so install a newer version there.
 
-# More "manual" build (old way)
+## 2. Get the source
 
-### Building libpng-apng
-CEmu uses Animated PNGs ("APNG") to record the screen efficiently. This requires an appropriate libpng version on your system, you must first follow the guide [on this page](https://github.com/CE-Programming/CEmu/wiki/Building-libpng-apng) in order to properly build the library for your system.
- 
-### Building CEmu itself
+Clone the repository with its `zdis` submodule and enter the Qt frontend directory.
 
-1. Get the [latest Qt SDK](https://www.qt.io/download-qt-installer) for your OS (Qt 5 and 6 (preferred) are supported).  
+```sh
+git clone --recurse-submodules https://github.com/CE-Programming/CEmu.git
+cd CEmu/gui/qt
+```
 
-2. Now you have two options to actually build CEmu:
-  * In a shell, `cd` to the project's `/gui/qt/` folder and type `qmake -r CEmu.pro && make`
-  * Open the .pro file with Qt Creator, set it up (default project settings should be fine), and hit Build.
+If you already have a clone, run `git submodule update --init --recursive` from the repository root, then `cd gui/qt`.
 
-(Note that you can also use CMake if you want - check the CI for an example)
+## 3. Configure and build
 
-### Build issues and solutions
+Run the two commands for your platform from `gui/qt`. On a fresh checkout, **CMake builds Qt during configuration**, which can take a while.
+CMake prints `Reusing Qt` on subsequent runs with the same toolchain and settings.
 
-* If you're on macOS or Linux, you may need to force update your PATH to have Qt's `bin/` folder prepended (i.e. edit your shell's profile (for example ~/.bashrc), and add the line: `export PATH=<path to Qt directory>/bin:$PATH`  
-You may need to run this command under Linux as well: `sudo apt-get install git qt5-default`
+### Windows (x64)
 
-* If you're on macOS or Linux, and use Qt Creator, you may need to launch it from the terminal to avoid potential pkg-config issues (for instance, not correctly finding libpng).
+```sh
+cmake --preset Win-x64
+cmake --build --preset Win-x64-Release --parallel
+```
 
-* If you're on macOS, CEmu might not launch from Qt Creator, with the default settings. You should then untick some checkboxes in the [project's settings](https://i.imgur.com/44zwQMU.png).
+On Windows ARM64, replace `Win-x64` with `Win-arm64` in both commands.
 
-* If you're on macOS, some dependencies like libarchive may not be available through pkg-config directly.  
-To solve this, do what brew recommends, i.e. append/prepend its path directly to the env var:  
-`export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig:$PKG_CONFIG_PATH"` in your `.bash_profile` / `.zshrc`.  
-When doing such modifications, you'll then have to launch Qt Creator from your terminal (just `open path_to_.app`).
+### macOS (Apple silicon)
 
-* If you encounter a build error with something like `lto-wrapper failed`, try removing the `-flto` option in the .pro file and rebuild (`qmake` etc.).
+```sh
+cmake --preset Mac-arm64
+cmake --build --preset Mac-arm64-Release --parallel
+```
 
-* If you have the required packages but still have qmake complain, make sure you have `pkg-config` installed.
+On an Intel Mac, replace `Mac-arm64` with `Mac-x64` in both commands.
 
-# Extra information
-If you are using linux, use `sudo make install` (or equivalent) to integrate with your desktop.
+### Linux (x64)
+
+```sh
+cmake --preset Linux-x64
+cmake --build --preset Linux-x64-Release --parallel
+```
+
+For shared Qt libraries, replace `Linux-x64` with `Linux-x64-Dynamic` in both commands.
+
+## 4. Run CEmu
+
+You can run CEmu directly from the build directory. The paths below are relative to `gui/qt`.
+
+| Platform | Release build |
+| --- | --- |
+| Windows x64 | `CEmu.build/cpm/Win-x64/Release/CEmu.exe` |
+| Windows ARM64 | `CEmu.build/cpm/Win-arm64/Release/CEmu.exe` |
+| Apple silicon Mac | `CEmu.build/cpm/Mac-arm64/Release/CEmu.app` |
+| Intel Mac | `CEmu.build/cpm/Mac-x64/Release/CEmu.app` |
+| Linux x64 | `CEmu.build/cpm/Linux-x64/Release/CEmu` |
+| Linux x64 with shared Qt | `CEmu.build/cpm/Linux-x64-Dynamic/Release/CEmu` |
+
+On first launch, follow the [setup wizard](https://github.com/CE-Programming/CEmu/wiki#running) to load a ROM from your calculator.
+
+## Development builds and troubleshooting
+
+- **Rebuilding after a code change** — Repeat the `cmake --build` command.
+- **Debugging** — Replace `-Release` in the build preset with `-Debug` for a debug build or `-RelWithDebInfo` for an optimized build with debug symbols. The output directory changes to match.
+- **Using an IDE** — Open `gui/qt/CMakeLists.txt` as a CMake project and select the matching configure and build presets.
+- **Preset not found** — Run `cmake --list-presets=all` in `gui/qt` to see the presets available on your host.
+- **Missing zdis** — Run `git submodule update --init --recursive` from the repository root.
+- **Upgrading from v2.0** — Use the new presets in a fresh build directory. An old CMake cache can still point to a vcpkg toolchain.
+- **Already have Qt 6?** — Follow the [installed Qt instructions](https://github.com/CE-Programming/CEmu/blob/master/docs/build-cmake.md#use-an-installed-qt) to configure a fresh build directory with `-DCEMU_QT_PROVIDER=system`. CPM still supplies the other libraries.
+
+See the [full CMake build guide](https://github.com/CE-Programming/CEmu/blob/master/docs/build-cmake.md) for examples using an installed Qt, individual dependency options, caching, installation, and packaging.
