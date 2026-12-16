@@ -1,25 +1,23 @@
-This page describes the various debugging options available from the `Debug Settings` dock.
+Open **Docks > Settings > Debugging** to customize the eZ80 debugger.
 
-### _Automatically save and restore debug state_
-When debugging this option saves the addresses of the breakpoints, watchpoints, port monitor, equates, and other user debug information and will automatically load it again when CEmu is restarted. This allows you to not have to enter the same data every time you run CEmu.
+## Debugger behavior
 
-### _Show Data column_
-This checkbox toggles the display of the data column in the disassembly view.
+| Option | When to use it |
+| --- | --- |
+| **Auto. save and restore debug state** | Keep breakpoints, watchpoints, port monitors, and equate settings across sessions. |
+| **Enable software commands** | Allow calculator programs to [write to the console and control the debugger](https://github.com/CE-Programming/CEmu/wiki/Software-Commands). Enabled by default. |
+| **Open debugger on reset or nmi** | Stop to investigate a reset or non-maskable interrupt. |
+| **Assume normal OS operation** | Enable the OS Variables and OS Stacks views. Clear it when testing code that uses a different memory layout. |
+| **Allow any ASIC revision** | Override the revisions offered for the current boot code. An incompatible choice can prevent the calculator from booting. This also unlocks **Emulate Python Edition** on the Emulation tab. |
 
-### _Enable software commands_
-Use this option in order to enable the execution of various [software commands](https://github.com/CE-Programming/CEmu/wiki/Software-Commands). This option is enabled by default.
+To keep a named copy of your debugger setup, use **File > Export > Debug state**. Restore it with **File > Import > Debug state** or start CEmu with `--debug-info path/to/debug.ini`.
 
-### _Open debugger on reset or nmi_
-When the calculator resets due to a write to flash or an invalid command, this option will allow you to see where the reset occurred. You can then trace back to see why the reset is happening in order to better debug your program.
+## Reading disassembly
 
-### _Opcode / Operand space_
-This option adds a space between the operand and the opcode in the disassembly view.
+**Text size** controls debugger text. Under **Disassembly**, choose which address and data columns to show, whether to use implicit mode, and how to format symbols, capitalization, and spacing between opcodes and operands.
 
-### _Ignore DMA cycles in cycle counter_
-Because the calculator uses Direct Memory Access (DMA) in order to move data to the LCD and USB, this results in cycle stealing from the actual CPU. If you do not wish to have these cycle steals interfere with your calculations, simply enable this checkbox.
+## Related controls
 
-### _Emulate Pre-Revision I_
-Pre-Revision I simply makes interrupt mode 2 (IM 2) function and behave as it should. Currently, all models after hardware revision I treat IM 2 as IM 0. If you find this annoying, feel free to [send an email to TI](mailto:ti-cares@ti.com).
-
-### _Text Size_
-This controls the size of text across the different debugging features.
+- **Settings > Emulation > ASIC/HW revision** selects **Auto**, **pre-A**, **Rev I**, or **Rev M**. Leave it on **Auto** unless you are testing a specific hardware revision.
+- **Debug > CPU Status > Include DMA** changes the cycle count. **Settings > Emulation > Emulate DMA to LCD memory** changes the emulation itself.
+- **Settings > General > Automatically save and restore state** preserves the emulated calculator's state between sessions.

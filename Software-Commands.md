@@ -1,117 +1,48 @@
-CEmu offers many software commands that can be executed directly from user programs in order to do useful things such as setting breakpoints and opening the debugger.
+An eZ80 program running in CEmu can print messages, stop in the debugger, and request breakpoints and watchpoints. Enable **Docks > Settings > Debugging > Enable software commands** (on by default). These addresses are specific to the emulator.
 
-# Available Commands
+## Write to the console
 
-**Console Strings**
+Write the bytes of a string to `$FB0000` for normal output or `$FC0000` for error output. A zero byte flushes the corresponding buffer to the [Console](https://github.com/CE-Programming/CEmu/wiki/Console). Write `1` to `$FD0000` to clear the console.
 
-Write to the CEmu console by using address `0xFB0000` and higher. Terminate output with `0x00` to send the string to the console. Use address `0xFC0000` instead to display text with a red foreground color.
-
-**Open Debugger**
-
-Open the debugger for any reason. Write `2` to address `0xffffff`.
+This example prints `OK` and a newline in ADL mode.
 
 ```asm
-    scf
-    sbc    hl,hl
-    ld     (hl),2
+    ld     hl,$FB0000
+    ld     (hl),'O'
+    ld     (hl),'K'
+    ld     (hl),10
+    ld     (hl),0
 ```
 
-**Set Breakpoint**
+## Control the debugger
 
-Set a breakpoint address. Write `3` to address `0xffffff`. Register DE = breakpoint address.
+Load any required arguments first, then write the command byte to `$FFFFFF`. The numbers below are decimal.
+
+| Command | Effect | Arguments |
+| --- | --- | --- |
+| 1 | Stop with “Program Aborted” | None |
+| 2 | Enter the debugger | None |
+| 3 | Set a breakpoint | DE = address |
+| 4 | Remove a breakpoint | DE = address |
+| 5 | Break on read | DE = start, C = byte count |
+| 6 | Break on write | DE = start, C = byte count |
+| 7 | Break on read or write | DE = start, C = byte count |
+| 8 | Remove a watchpoint | DE = start |
+| 9 | Remove all breakpoints | None |
+| 10 | Remove all watchpoints | None |
+| 11 | Add a watchpoint with reads and writes disabled | See note below |
+
+This example stops execution when the program writes either byte of `value`.
 
 ```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     (hl),3
-```
-
-**Remove Breakpoint**
-
-Remove a breakpoint address. Write `4` to address `0xffffff`. Register DE = breakpoint address.
-
-```asm   
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     (hl),4
-```
-
-**Set Read Watchpoint**
-
-Set a read watchpoint address. Write `5` to address `0xffffff`. Register DE = watchpoint address. Register C = Display length.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
+    ld     de,value
     ld     c,2
-    ld     (hl),5
-```
-
-**Set Write Watchpoint**
-
-Set a write watchpoint address. Write `6` to address `0xffffff`. Register DE = watchpoint address. Register C = Display length.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     c,2
+    ld     hl,$FFFFFF
     ld     (hl),6
 ```
 
-**Set Read/Write Watchpoint**
+Commands 5–7 cover `DE` through `DE + C - 1`. A zero length removes the existing watchpoint at the start without adding a replacement.
 
-Set a read/write watchpoint address. Write `7` to address `0xffffff`. Register DE = watchpoint address. Register C = Display length.
+**Command 11 has a range limitation.** The current [Qt command handler](https://github.com/CE-Programming/CEmu/blob/master/gui/qt/debugger.cpp) passes C directly as the upper address when C is nonzero. To monitor a normal RAM range without stopping, add it in **Debug > Watchpoints** and leave **Read** and **Write** unchecked.
 
-```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     c,2
-    ld     (hl),7
-```
-
-**Set Watchpoint**
-
-Set a non-breaking watchpoint address. Write `11` to address `0xffffff`. Register DE = watchpoint address. Register C = Display length.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     c,2
-    ld     (hl),11
-```
-
-**Remove Watchpoint**
-
-Remove watchpoint address. Write `8` to address `0xffffff`. Register DE = watchpoint address.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     de,label
-    ld     (hl),8
-```
-
-**Remove All Breakpoints**
-
-Removes all current breakpoints. Write `9` to address `0xffffff`.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     (hl),9
-```
-**Remove All Watchpoints**
-
-Removes all current watchpoints. Write `10` to address `0xffffff`.
-
-```asm
-    scf
-    sbc    hl,hl
-    ld     (hl),10
-```
+The [debugger header](https://github.com/CE-Programming/CEmu/blob/master/core/debug/debug.h) defines the command numbers and the [memory handler](https://github.com/CE-Programming/CEmu/blob/master/core/mem.c) routes the writes.
