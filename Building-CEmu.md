@@ -1,6 +1,6 @@
 This guide covers the **CEmu 3.0 desktop app** on Windows, macOS, and Linux.
 The project includes [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake), which downloads and builds Qt 6 and the other dependencies, including libpng with animated PNG support.
-You don't need to install Qt or vcpkg separately.
+You don't need to install Qt or vcpkg separately (in fact, since CEmu v3.0, vcpkg is not used anymore).
 
 ## 1. Install the build tools
 
